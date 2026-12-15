@@ -3,12 +3,12 @@ USE arena212;
 
 
     --  ajoute un condidat dans une tournois
--- SELECT * FROM inscriptions WHERE tournoi_id = 6;
+SELECT * FROM inscriptions WHERE tournoi_id = 6;
 
--- INSERT INTO inscriptions (joueur_id,tournoi_id)
--- VALUES(19,6);
+INSERT INTO inscriptions (joueur_id,tournoi_id)
+VALUES(19,6);
 
--- SELECT * FROM inscriptions WHERE tournoi_id = 6;
+SELECT * FROM inscriptions WHERE tournoi_id = 6;
 
 --   modifier statut
 SELECT id, nom, statut FROM tournois WHERE id = 6;
