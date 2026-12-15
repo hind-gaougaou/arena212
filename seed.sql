@@ -100,5 +100,5 @@ INSERT INTO inscriptions(joueur_id,tournoi_id,classement_final,points)  VALUES
 (17, 7, NULL, 0);
 
 --    ajout de condidat dans tournoi
-INSERT INTO inscriptions (id, joueur_id, tournoi_id)
-VALUES (36, 19, 6);
+INSERT INTO inscriptions ( joueur_id, tournoi_id)
+VALUES ( 19, 6);

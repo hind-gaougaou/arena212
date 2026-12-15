@@ -20,16 +20,19 @@ SELECT id, pseudo, ville FROM joueurs WHERE id = 19;
 
 
  UPDATE joueurs
- SET ville='youssoufia'
+ SET ville='youssoufia' 
+ WHERE id =19;
 
 SELECT id, pseudo, ville FROM joueurs WHERE id = 19;
 
 
-
+    --  delete un jouer
 SELECT * FROM inscriptions WHERE joueur_id = 19 AND tournoi_id = 6;
 
+
+
  DELETE FROM inscriptions
-  WHERE joueur_id =19 AND tournoi_id=6
+  WHERE joueur_id =19 AND tournoi_id=6;
 
 
 
