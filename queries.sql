@@ -29,3 +29,5 @@ SELECT * FROM joueurs
 WHERE pseudo LIKE '%king%';
 
 
+
+
