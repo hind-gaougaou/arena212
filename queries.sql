@@ -62,3 +62,22 @@ SELECT COUNT(*) AS inscrits_tournoi_1
 FROM inscriptions
 WHERE tournoi_id = 1;
 
+-- le nombre de joueurs par ville
+SELECT ville,
+ COUNT(*) AS nombre_joueurs
+FROM joueurs
+GROUP BY ville;
+
+--  le nombre de tournois par jeu
+SELECT jeu_id, 
+COUNT(*) AS nombre_tournois
+FROM tournois
+GROUP BY jeu_id;
+
+--  Afficher les villes qui comptent au moins 3 joueurs
+SELECT ville, COUNT(*) AS nombre_joueurs
+FROM joueurs
+GROUP BY ville
+HAVING COUNT(*) >= 3;
+
+
