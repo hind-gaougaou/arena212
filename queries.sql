@@ -29,7 +29,7 @@ SELECT * FROM joueurs
 WHERE pseudo LIKE '%king%';
 
 
-
+--   triie et limitation 
 SELECT * FROM tournois
 ORDER BY  date_tournoi DESC;
 
@@ -41,4 +41,24 @@ LIMIT 3;
 SELECT * FROM joueurs
 ORDER BY date_inscription DESC, id DESC
 LIMIT 5;
+
+
+--  calculer 
+
+-- nombre total de joueurs
+SELECT COUNT(*) AS total_joueurs
+FROM joueurs;
+
+-- prize pool total, moyen, minimum et maximum
+SELECT 
+    SUM(prize_pool) AS prize_pool_total,
+    AVG(prize_pool) AS prize_pool_moyen,
+    MIN(prize_pool) AS prize_pool_min,
+    MAX(prize_pool) AS prize_pool_max
+FROM tournois;
+
+--  combien de joueurs sont inscrits au tournoi 1
+SELECT COUNT(*) AS inscrits_tournoi_1
+FROM inscriptions
+WHERE tournoi_id = 1;
 
