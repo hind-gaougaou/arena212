@@ -166,12 +166,12 @@ ORDER BY nombre_tournois DESC, jeux.titre ASC;
 -- Je veux connaître le nombre de participations de chaque joueur, y compris les joueurs n'ayant jamais participé.
 
 SELECT
-    tournois.id AS tournoi_id,tournois.titre AS tournoi,
+    tournois.id AS tournoi_id,tournois.nom AS tournoi,
     COUNT(inscriptions.id) AS nombre_inscrits
 FROM tournois
 LEFT JOIN inscriptions ON inscriptions.tournoi_id = tournois.id
-GROUP BY tournois.id, tournois.titre
-ORDER BY nombre_inscrits DESC, tournois.titre ASC;
+GROUP BY tournois.id, tournois.nom
+ORDER BY nombre_inscrits DESC, tournois.nom ASC;
 
 
 -- Je veux identifier les joueurs ayant participé à au moins 3 tournois terminés.
@@ -183,13 +183,14 @@ ON inscriptions.joueur_id = joueurs.id
 GROUP BY joueurs.id, joueurs.pseudo
 ORDER BY nombre_participations DESC, joueurs.pseudo ASC;
 
-
 -- Je veux connaître le nombre total de points remportés par les joueurs de chaque ville.
 SELECT
-    ville,
-    COALESCE(SUM(points_total), 0) AS total_points
+       joueurs.ville,
+    COALESCE(SUM(inscriptions.points), 0) AS total_points
 FROM joueurs
-GROUP BY ville
+LEFT JOIN inscriptions
+    ON inscriptions.joueur_id = joueurs.id
+GROUP BY joueurs.ville
 ORDER BY total_points DESC;
 
 -- Je veux connaître le prize pool total des tournois pour chaque jeu.
