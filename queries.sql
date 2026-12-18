@@ -81,3 +81,68 @@ GROUP BY ville
 HAVING COUNT(*) >= 3;
 
 
+--  Je veux voir la liste des tournois avec le titre du jeu associé.
+SELECT tournois.* ,jeux.titre
+
+FROM tournois
+INNER JOIN jeux
+ON tournois.jeu_id=jeux.id;
+
+
+
+-- Je veux voir les pseudos des joueurs inscrits à un tournoi donné.
+
+
+select joueurs.pseudo 
+FROM  joueurs
+INNER JOIN  inscriptions
+ ON joueurs.id = inscriptions.joueur_id
+WHERE inscriptions.tournoi_id = 1;
+
+
+
+-- Je veux voir le pseudo de chaque joueur, le nom des tournois auxquels il participe et le titre des jeux associés.
+
+SELECT  joueurs.pseudo ,tournois.nom AS tourn,jeux.titre AS jeu
+ FROM inscriptions
+ INNER JOIN  joueurs
+ ON  inscriptions.joueur_id =joueurs.id
+ 
+ INNER JOIN tournois
+  ON inscriptions.tournoi_id = tournois.id
+INNER JOIN jeux
+    ON tournois.jeu_id = jeux.id;
+
+-- Je veux voir les joueurs inscrits aux tournois à venir, avec le nom et la date de chaque tournoi.
+SELECT joueurs.pseudo,tournois.nom AS tournoi,tournois.date_tournoi
+FROM inscriptions
+INNER JOIN joueurs
+    ON inscriptions.joueur_id = joueurs.id
+INNER JOIN tournois
+    ON inscriptions.tournoi_id = tournois.id
+WHERE tournois.statut = 'a_venir';
+
+
+
+-- Je veux voir les gagnants des tournois terminés, avec leur pseudo, le nom du tournoi et les points remportés.
+
+
+SELECT joueurs.pseudo,tournois.nom AS tournoi,inscriptions.points
+FROM inscriptions
+INNER JOIN joueurs
+    ON inscriptions.joueur_id = joueurs.id
+INNER JOIN tournois
+    ON inscriptions.tournoi_id = tournois.id
+WHERE tournois.statut = 'termine'
+ORDER BY inscriptions.points DESC;
+
+-- Je veux connaître le nombre d'inscrits de chaque tournoi, y compris les tournois sans inscrit.
+SELECT
+    tournois.nom AS tournoi,
+    COUNT(inscriptions.joueur_id) AS nb_inscrits
+FROM tournois
+LEFT JOIN inscriptions
+    ON tournois.id = inscriptions.tournoi_id
+GROUP BY tournois.id, tournois.nom; 
+
+
